@@ -9,7 +9,7 @@ public class ProductView {
 
     Scanner scanner = new Scanner(System.in); // new inicializados 3 lineas
     StateSelector stateSelector = new StateSelector();
-    Category categoy = new Category();
+    Category category = new Category();
 
 
     public Product createProduct(Product product) {
