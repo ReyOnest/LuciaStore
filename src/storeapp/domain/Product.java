@@ -1,29 +1,27 @@
 package storeapp.domain;
 
 public class Product {
-    private int idProduct; // renombrado de id a idProduct
-    private String name;
-    private double price;
+
+
+    private int idProduct;
     private String description;
-    private Category category; // Asociación con la clase Category
-    private int quantity;  // **stock en el ejercicio del profe**
-    private boolean status; // **state en el ejercicio del profe
+    private double price;
+    private int stock;
+    private boolean state;
+    Category category;
 
-    // Constructor vacío
-    public Product() {}
-
-    // Constructores de la clase Product
-    public Product(int idProduct, String name, double price, String description, Category category, int quantity, boolean status) {
-        this.idProduct = idProduct; //rename idProduct
-        this.name = name;
-        this.price = price;
+    public Product(int idProduct, String description, double price, int stock, boolean state, Category category) {
+        this.idProduct = idProduct;
         this.description = description;
+        this.price = price;
+        this.stock = stock;
+        this.state = state;
         this.category = category;
-        this.quantity = quantity;
-        this.status = status;
     }
 
-    // Getters y Setters de la clase Product
+    public Product() {
+    }
+
 
     public int getIdProduct() {
         return idProduct;
@@ -33,49 +31,55 @@ public class Product {
         this.idProduct = idProduct;
     }
 
-    public int getId() { return idProduct; }
-    public void setId(int idProduct) { this.idProduct = idProduct; } //rename idProduct
+    public String getDescription() {
+        return description;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-    public double getPrice() { return price; }
-    public void setPrice(double price) { this.price = price; }
+    public double getPrice() {
+        return price;
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public void setPrice(double price) {
+        this.price = price;
+    }
 
-    public Category getCategory() { return category; }
-    public void setCategory(Category category) { this.category = category; }
+    public int getStock() {
+        return stock;
+    }
 
-    public int getQuantity() { return quantity; }
-    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
 
-    public boolean isStatus() { return status; }
-    public void setStatus(boolean status) { this.status = status; }
+    public boolean isState() {
+        return state;
+    }
 
-    // Métodos propios de la clase Product
+    public void setState(boolean state) {
+        this.state = state;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
 
     @Override
-    public String toString() { // *new override toString* añadido por el profe en la clase de hoy
+    public String toString() {
         return "Product{" +
                 "idProduct=" + idProduct +
                 ", description='" + description + '\'' +
                 ", price=" + price +
-                ", quantity=" + quantity +
-                ", status=" + status +
+                ", stock=" + stock +
+                ", state=" + state +
                 ", category=" + category +
                 '}';
-    }
-
-    // ***Métodos propios **no se van a crear desde ahora dentro de la clase***
-
-    public void updateStock(int quantity) { // Actualiza el stock de la tienda
-        if (this.quantity >= quantity) {
-            this.quantity -= quantity;
-            System.out.println("Stock actualizado. Quedan " + this.quantity + " unidades de " + this.name);
-        } else {
-            System.out.println("Error: No hay suficiente stock de " + this.name + " para realizar la venta.");
-        }
     }
 }
